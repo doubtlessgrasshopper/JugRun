@@ -27,3 +27,11 @@ func _process(delta: float) -> void:
 
 func _apply_model() -> void:
 	global_transform = Transform3D(model.get_basis(), model.position)
+
+
+## Starts the plane afresh at `start`, level and at cruise speed, facing `yaw`.
+func restart_at(start: Vector3, yaw := 0.0) -> void:
+	model = FlightModel.new(tuning)
+	model.position = start
+	model.yaw = yaw
+	_apply_model()

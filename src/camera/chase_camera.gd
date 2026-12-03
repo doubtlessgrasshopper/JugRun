@@ -29,3 +29,9 @@ func _update(delta: float) -> void:
 	var look := controls.read_look() if controls else Vector2.ZERO
 	global_transform = rig.update(
 		plane.model.position, plane.model.yaw, plane.model.pitch, look, delta)
+
+
+## Jumps straight behind the plane, with no lag or free look.
+func snap_to_plane() -> void:
+	rig.reset(plane.model.yaw, plane.model.pitch)
+	_update(0.0)
