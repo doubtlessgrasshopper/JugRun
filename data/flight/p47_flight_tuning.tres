@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="FlightTuning" format=3]
+
+[ext_resource type="Script" path="res://src/flight/flight_tuning.gd" id="1_tuning"]
+
+[resource]
+script = ExtResource("1_tuning")
+cruise_speed = 120.0
+boost_speed = 160.0
+airbrake_speed = 80.0
+max_dive_speed = 200.0
+throttle_acceleration = 25.0
+overspeed_drag = 10.0
+airbrake_drag = 40.0
+dive_acceleration = 35.0
+boost_duration = 4.0
+boost_refill_time = 6.0
+boost_refill_delay = 1.0
+pitch_rate = 60.0
+turn_rate = 55.0
+max_climb_angle = 70.0
+max_dive_angle = 80.0
+max_bank = 60.0
+bank_response = 4.0
+min_altitude = 15.0
+ceiling = 1500.0
+ceiling_push_band = 50.0
+ceiling_push_angle = 10.0
+ceiling_push_rate = 30.0
+floor_pullup_rate = 90.0
+map_half_extent = 2000.0
+edge_turn_back_delay = 5.0
+turn_back_rate = 60.0
