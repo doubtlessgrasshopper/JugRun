@@ -6,6 +6,7 @@
 [ext_resource type="Script" path="res://src/plane/plane_controller.gd" id="5_plane"]
 [ext_resource type="Script" path="res://src/camera/chase_camera.gd" id="6_camera"]
 [ext_resource type="Script" path="res://src/hud/flight_hud.gd" id="7_hud"]
+[ext_resource type="Script" path="res://src/debug/benchmark/benchmark_runner.gd" id="8_benchmark"]
 
 [sub_resource type="ProceduralSkyMaterial" id="sky_mat"]
 sky_top_color = Color(0.36, 0.55, 0.78, 1)
@@ -71,3 +72,8 @@ controls = NodePath("../FlightControls")
 [node name="FlightHud" type="CanvasLayer" parent="." node_paths=PackedStringArray("plane")]
 script = ExtResource("7_hud")
 plane = NodePath("../Plane")
+
+[node name="BenchmarkRunner" type="Node" parent="." node_paths=PackedStringArray("plane", "camera")]
+script = ExtResource("8_benchmark")
+plane = NodePath("../Plane")
+camera = NodePath("../ChaseCamera")
