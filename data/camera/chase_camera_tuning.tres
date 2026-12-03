@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ChaseCameraTuning" format=3]
+
+[ext_resource type="Script" path="res://src/camera/chase_camera_tuning.gd" id="1_tuning"]
+
+[resource]
+script = ExtResource("1_tuning")
+distance = 18.0
+height = 4.5
+base_pitch = -5.0
+follow_rate = 4.0
+dive_tilt = 0.6
+look_yaw_max = 120.0
+look_pitch_max = 50.0
+look_rate = 12.0
