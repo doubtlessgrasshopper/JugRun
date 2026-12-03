@@ -6,8 +6,10 @@ const MAIN_SCENE := "res://scenes/main.tscn"
 
 func _runner() -> GdUnitSceneRunner:
 	var runner := scene_runner(MAIN_SCENE)
+	# Leave the mouse uncaptured so the controls ignore it: the scene runner warps
+	# the pointer, and on a real display that motion would steer the plane.
 	var controls: FlightControls = runner.find_child("FlightControls")
-	controls.mouse_needs_capture = false
+	controls.mouse_needs_capture = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	return runner
 
@@ -15,6 +17,7 @@ func _runner() -> GdUnitSceneRunner:
 func test_plane_flies_forward_on_its_own() -> void:
 	var runner := _runner()
 	var plane: PlaneController = runner.find_child("Plane")
+	plane.controls = null  # no pilot input at all
 	var start := plane.global_position
 	await runner.simulate_frames(30, 16)
 	assert_float(plane.global_position.z).is_less(start.z - 10.0)
